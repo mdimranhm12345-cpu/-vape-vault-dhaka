@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vape Vault Dhaka | প্রিমিয়াম ভ্যাপ ক্যাটালগ</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Age Verification Modal */
+        #age-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid #334155;
+        }
+
+        .modal-box h2 {
+            color: var(--danger);
+            margin-bottom: 12px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .btn-yes {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-no {
+            background: #475569;
+            color: white;
+        }
+
+        /* Warning Banner */
+        .warning-bar {
+            background: #7f1d1d;
+            color: #fecaca;
+            text-align: center;
+            padding: 8px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Header */
+        header {
+            background: #0b1120;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        header h1 {
+            font-size: 26px;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Filter Buttons */
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid #334155;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 180px;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 16px;
+        }
+
+        .category-tag {
+            font-size: 12px;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .card-title {
+            font-size: 18px;
+            margin: 6px 0;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #38bdf8;
+            margin-bottom: 14px;
+        }
+
+        .wa-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .wa-btn:hover {
+            background: var(--accent-hover);
+        }
+
+        /* Footer */
+        footer {
+            background: #0b1120;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 40px;
+            border-top: 1px solid #1e293b;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Age Verification Modal -->
+    <div id="age-modal">
+        <div class="modal-box">
+            <h2>১৮+ বয়স যাচাইকরণ</h2>
+            <p>এই ওয়েবসাইটটি শুধুমাত্র প্রাপ্তবয়স্কদের (১৮ বছর বা তার বেশি) জন্য। আপনার বয়স কি ১৮ বছরের বেশি?</p>
+            <div class="modal-buttons">
+                <button class="btn btn-yes" onclick="verifyAge(true)">হ্যাঁ, ১৮+ বছর</button>
+                <button class="btn btn-no" onclick="verifyAge(false)">না</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Health Warning -->
+    <div class="warning-bar">
+        সতর্কতা: এই পণ্যগুলোতে নিকোটিন থাকতে পারে। নিকোটিন একটি আসক্তিকর রাসায়নিক। অপ্রাপ্তবয়স্কদের জন্য বিক্রি নিষিদ্ধ।
+    </div>
+
+    <!-- Header -->
+    <header>
+        <h1>Vape Vault Dhaka</h1>
+        <p>মুক্তিযোদ্ধা হক প্লাজা সংলগ্ন, মিরপুর-১, ঢাকা-১২১৬</p>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Category Filters -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterProducts('all', this)">সব পণ্য</button>
+            <button class="filter-btn" onclick="filterProducts('device', this)">ভ্যাপ ডিভাইস</button>
+            <button class="filter-btn" onclick="filterProducts('pod', this)">পড ও কয়েল</button>
+            <button class="filter-btn" onclick="filterProducts('liquid', this)">ই-লিকুইড</button>
+        </div>
+
+        <!-- Product List -->
+        <div class="product-grid" id="product-list"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>ঠিকানা:</strong> মুক্তিযোদ্ধা হক প্লাজা সংলগ্ন, মিরপুর-১, ঢাকা-১২১৬</p>
+        <p style="margin-top: 6px;">সরাসরি যোগাযোগ: <a href="https://wa.me/8801753559825" target="_blank">WhatsApp-এ মেসেজ দিন (+8801753559825)</a></p>
+        <p style="margin-top: 12px; font-size: 12px;">© ২০২৬ Vape Vault Dhaka. শুধুমাত্র তথ্য ও ক্যাটালগ প্রদর্শনের জন্য।</p>
+    </footer>
+
+    <script>
+        // আপনার WhatsApp নম্বর বসানো হয়েছে
+        const whatsappNumber = "8801753559825";
+
+        // পণ্যের তালিকা (এখানে আপনি নতুন পণ্য যোগ বা পরিবর্তন করতে পারবেন)
+        const products = [
+            {
+                name: "Vaporesso XROS 3 Mini",
+                category: "device",
+                catLabel: "ভ্যাপ ডিভাইস",
+                price: "২,৮০০ টাকা",
+                desc: "১০০০mAh ব্যাটারি, স্মুথ এয়ারফ্লো এবং লিক-প্রুফ পড সিস্টেম।",
+                image: "" // ছবির লিংক থাকলে এখানে দিন
+            },
+            {
+                name: "Uwell Caliburn G3",
+                category: "device",
+                catLabel: "ভ্যাপ ডিভাইস",
+                price: "৩,২০০ টাকা",
+                desc: "OLED ডিসপ্লে, ফাস্ট চার্জিং এবং দারুণ ফ্লেভার আউটপুট।",
+                image: ""
+            },
+            {
+                name: "XROS Series Replacement Pod",
+                category: "pod",
+                catLabel: "পড ও কয়েল",
+                price: "৪৫০ টাকা",
+                desc: "০.৬ ওহম / ০.৮ ওহম মেশ কয়েল কার্টিজ (প্রতি পিস)।",
+                image: ""
+            },
+            {
+                name: "Tokyo Super Cool Mango (30ml)",
+                category: "liquid",
+                catLabel: "ই-লিকুইড",
+                price: "১,১০০ টাকা",
+                desc: "রিফ্রেশিং আইস ম্যাঙ্গো ফ্লেভার, সল্ট নিকোটিন।",
+                image: ""
+            }
+        ];
+
+        // বয়স যাচাইকরণ ফাংশন
+        function verifyAge(isAdult) {
+            if (isAdult) {
+                document.getElementById('age-modal').style.display = 'none';
+            } else {
+                alert("দুঃখিত, ১৮ বছরের নিচে এই সাইটে প্রবেশের অনুমতি নেই।");
+                window.location.href = "https://www.google.com";
+            }
+        }
+
+        // পণ্য দেখানোর ফাংশন
+        function renderProducts(filter = 'all') {
+            const list = document.getElementById('product-list');
+            list.innerHTML = '';
+
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            filtered.forEach(product => {
+                const msg = encodeURIComponent(`হ্যালো! আমি "${product.name}" (${product.price}) সম্পর্কে জানতে চাই।`);
+                const waLink = `https://wa.me/${whatsappNumber}?text=${msg}`;
+
+                const imgHTML = product.image 
+                    ? `<img src="${product.image}" alt="${product.name}">` 
+                    : `<span>ছবি যুক্ত করা হয়নি</span>`;
+
+                list.innerHTML += `
+                    <div class="card">
+                        <div>
+                            <div class="card-img">${imgHTML}</div>
+                            <div class="card-body">
+                                <span class="category-tag">${product.catLabel}</span>
+                                <h3 class="card-title">${product.name}</h3>
+                                <p class="card-desc">${product.desc}</p>
+                            </div>
+                        </div>
+                        <div class="card-body" style="padding-top: 0;">
+                            <div class="price">${product.price}</div>
+                            <a href="${waLink}" target="_blank" class="wa-btn">WhatsApp-এ জিজ্ঞাসা করুন</a>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterProducts(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderProducts(category);
+        }
+
+        // শুরুতে সব পণ্য লোড করা
+        renderProducts();
+    </script>
+</body>
+</html>
